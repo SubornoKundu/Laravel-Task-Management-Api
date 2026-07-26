@@ -1,0 +1,33 @@
+<?php
+
+return [
+
+    // This API performs everything synchronously (sync driver) since it
+    // has no long-running jobs (emails, notifications, exports) yet. Swap
+    // to 'database' and add the jobs/failed_jobs migrations if that changes.
+    'default' => env('QUEUE_CONNECTION', 'sync'),
+
+    'connections' => [
+
+        'sync' => [
+            'driver' => 'sync',
+        ],
+
+        'database' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => env('DB_QUEUE', 'default'),
+            'retry_after' => env('DB_QUEUE_RETRY_AFTER', 90),
+            'after_commit' => false,
+        ],
+
+    ],
+
+    'failed' => [
+        'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
+        'database' => env('DB_CONNECTION', 'mysql'),
+        'table' => 'failed_jobs',
+    ],
+
+];

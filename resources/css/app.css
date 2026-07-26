@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+  /* Canvas & surfaces - layered graphite, not flat black */
+  --color-canvas: #0e1116;
+  --color-surface: #171b22;
+  --color-surface-raised: #1f2430;
+  --color-border: #262c39;
+  --color-border-strong: #3a4256;
+
+  /* Ink */
+  --color-ink: #edeff2;
+  --color-ink-muted: #9aa2b1;
+  --color-ink-faint: #5b6376;
+
+  /* Signals - warm/cool tension instead of one accent */
+  --color-amber: #f5a623;
+  --color-amber-soft: #f5a62326;
+  --color-teal: #2dd4bf;
+  --color-teal-soft: #2dd4bf26;
+  --color-rose: #fb7185;
+  --color-rose-soft: #fb718526;
+  --color-violet: #8b8cf5;
+  --color-violet-soft: #8b8cf526;
+
+  /* Type */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-amber-soft);
+    color: var(--color-amber);
+  }
+
+  /* Visible keyboard focus everywhere, no exceptions */
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
